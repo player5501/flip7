@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181f">
+<title>Flip 7 Scorekeeper</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='8' y='4' width='48' height='56' rx='8' fill='%23f2b134'/><text x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2314181f'>7</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Flip <span>7</span> Scorekeeper</h1>
+  <p class="sub" id="subtitle">Tap the cards each player kept and the math is done for you.</p>
+
+  <!-- Setup -->
+  <section id="setup" class="panel hidden">
+    <h2>Players</h2>
+    <div id="playerInputs"></div>
+    <div class="row">
+      <button class="btn small" id="addPlayer">+ Add player</button>
+    </div>
+    <label class="field" for="target">Play to</label>
+    <input type="number" id="target" min="1" step="1" value="200" inputmode="numeric" style="max-width:140px">
+    <div class="row" style="margin-top:18px">
+      <span class="spacer"></span>
+      <button class="btn primary" id="startGame">Start game</button>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section id="game" class="hidden">
+    <div id="banner"></div>
+
+    <div class="panel">
+      <div class="row" style="margin-bottom:12px">
+        <h2 style="margin:0">Scores</h2><span class="spacer"></span>
+        <span class="pl-need" id="targetLabel"></span>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="panel" id="roundPanel">
+      <div class="row" style="margin-bottom:12px">
+        <h2 style="margin:0" id="roundTitle">Round 1</h2><span class="spacer"></span>
+        <div class="seg" role="group" aria-label="Entry view">
+          <button data-view="all">All players</button>
+          <button data-view="one">One at a time</button>
+        </div>
+      </div>
+      <p class="pl-need" id="roundHint" style="margin:-4px 0 10px"></p>
+      <div id="entryList"></div>
+      <div class="row finish-bar">
+        <span class="spacer"></span>
+        <button class="btn primary" id="finishRound">Finish round</button>
+      </div>
+    </div>
+
+    <div class="panel" id="histPanel">
+      <h2>Round history</h2>
+      <div class="hist-wrap"><table id="hist"></table></div>
+      <p class="pl-need" style="margin:10px 0 0">Tap any round score to fix it.</p>
+    </div>
+
+    <div class="row">
+      <button class="btn small" id="undoRound">Undo last round</button>
+      <span class="spacer"></span>
+      <button class="btn small" id="rematch">Rematch</button>
+      <button class="btn small danger" id="newGame">New game</button>
+    </div>
+  </section>
+
+  <div class="panel" style="margin-top:16px">
+    <details class="rules">
+      <summary>How scoring works</summary>
+      <ul>
+        <li>Add up the number cards you kept.</li>
+        <li><b>×2</b> doubles the number cards only.</li>
+        <li><b>+2 … +10</b> are added after doubling.</li>
+        <li>Seven different number cards = <b>Flip 7</b>, worth a <b>+15</b> bonus (not doubled).</li>
+        <li>Bust (a duplicate number) scores <b>0</b> for the round, modifiers and all.</li>
+        <li>When someone reaches the target at the end of a round, the highest total wins. A tie at the top plays another round.</li>
+      </ul>
+    </details>
+  </div>
+</main>
+
+<!-- Card editor -->
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="row">
+      <h3 id="sheetTitle">Player</h3><span class="spacer"></span>
+      <span class="pl-need" id="sheetRound"></span>
+    </div>
+    <div class="lbl"><span>Number cards</span><span id="numCount">0 / 7</span></div>
+    <div class="cards" id="numCards"></div>
+    <div class="lbl"><span>Modifiers</span></div>
+    <div class="cards mods" id="modCards"></div>
+    <button class="bust-toggle" id="bustBtn">Busted</button>
+    <div class="calc" id="calc"></div>
+    <div class="manual">
+      <span>Or type a score:</span>
+      <input type="number" id="manualScore" inputmode="numeric" min="0" step="1" placeholder="—">
+    </div>
+    <div class="sheet-actions">
+      <button class="btn danger" id="clearEntry">Clear</button>
+      <button class="btn" id="cancelEntry">Cancel</button>
+      <button class="btn primary" id="saveEntry">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

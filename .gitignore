@@ -1,0 +1,15 @@
+# Private notes for Claude Code (deployment details, hostnames) - keep out of the repo
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Cloudflare / Wrangler local state and secrets
+.wrangler/
+.dev.vars*
+.env*
+
+# Tooling and OS clutter
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
